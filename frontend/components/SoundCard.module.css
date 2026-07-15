@@ -1,0 +1,126 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--wave-dim);
+  transform: translateY(-2px);
+}
+
+.playBtn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-inset);
+  color: var(--wave);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.playBtn:hover { background: var(--wave); color: #04201d; }
+
+.waveWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 140px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.title:hover { color: var(--wave); }
+
+.creator {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.duration {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.free {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--wave);
+  background: rgba(41, 231, 205, 0.1);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.price {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amber);
+  background: rgba(246, 196, 83, 0.1);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.downloadIcon {
+  background: var(--bg-inset);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.downloadIcon:hover { border-color: var(--wave); color: var(--wave); }
+.downloadIcon:disabled { opacity: 0.5; cursor: wait; }
+
+.downloadIcon {
+  background: var(--bg-inset);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.downloadIcon:hover { border-color: var(--wave); color: var(--wave); }
+.downloadIcon:disabled { opacity: 0.5; cursor: wait; }
+
+@media (max-width: 560px) {
+  .meta { min-width: 90px; }
+  .duration { display: none; }
+}

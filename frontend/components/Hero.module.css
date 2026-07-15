@@ -1,0 +1,106 @@
+.hero {
+  position: relative;
+  padding-top: 72px;
+  overflow: hidden;
+}
+
+.inner {
+  max-width: 720px;
+  text-align: center;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--wave);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.headline {
+  font-size: 52px;
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+.sub {
+  color: var(--text-dim);
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 540px;
+  margin-top: 20px;
+}
+
+.searchBar {
+  display: flex;
+  width: 100%;
+  max-width: 520px;
+  margin-top: 32px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 6px 6px 22px;
+}
+
+.searchBar input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 15px;
+}
+.searchBar input::placeholder { color: var(--text-faint); }
+
+.searchBar button {
+  background: var(--signal);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pills {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pills a {
+  font-size: 13px;
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 14px;
+}
+.pills a:hover { border-color: var(--wave); color: var(--wave); }
+
+.waveBand {
+  margin-top: 56px;
+  opacity: 0.5;
+  padding: 0 4px;
+}
+
+@media (max-width: 640px) {
+  .headline { font-size: 34px; }
+}
+
+@media (max-width: 420px) {
+  .searchBar {
+    flex-direction: column;
+    border-radius: 18px;
+    padding: 14px;
+    gap: 10px;
+  }
+  .searchBar input { padding: 8px 4px; }
+  .searchBar button { width: 100%; padding: 12px; }
+}

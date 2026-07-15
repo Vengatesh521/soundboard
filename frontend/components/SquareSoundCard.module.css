@@ -1,0 +1,70 @@
+.card {
+  aspect-ratio: 1 / 1;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover { border-color: var(--wave-dim); transform: translateY(-2px); }
+.playing { border-color: var(--wave); }
+
+.icon { font-size: 24px; }
+
+.title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+  max-width: 100%;
+}
+.title:hover { color: var(--wave); }
+
+.category {
+  font-size: 10px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.play, .download {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play {
+  background: var(--bg-inset);
+  color: var(--wave);
+}
+.play:hover { background: var(--wave); color: #04201d; }
+
+.download {
+  background: var(--bg-inset);
+  color: var(--text-dim);
+}
+.download:hover { color: var(--wave); }
+.download:disabled { opacity: 0.5; cursor: wait; }

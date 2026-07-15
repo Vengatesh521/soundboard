@@ -1,0 +1,258 @@
+// SoundBoard — Prisma schema
+// Run: npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  GUEST
+  USER
+  CREATOR
+  ADMIN
+}
+
+enum FileFormat {
+  MP3
+  WAV
+}
+
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+  UNPUBLISHED
+  FLAGGED
+}
+
+model User {
+  id                String    @id @default(cuid())
+  email             String    @unique
+  passwordHash      String
+  displayName       String
+  handle            String    @unique
+  avatarUrl         String?
+  bio               String?
+  role              Role      @default(USER)
+  emailVerified     Boolean   @default(false)
+  emailVerifyToken  String?
+  resetToken        String?
+  resetTokenExpiry  DateTime?
+  stripeAccountId   String?   // for creator payouts (Stripe Connect)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  sounds            Sound[]
+  samplePacks       SamplePack[]
+  purchases         Purchase[]
+  downloads         Download[]
+  favorites         Favorite[]
+  playlists         Playlist[]
+  comments          Comment[]
+  ratings           Rating[]
+  following         Follow[]   @relation("follower")
+  followers         Follow[]   @relation("following")
+  notifications     Notification[]
+  reports           Report[]   @relation("reportedBy")
+
+  @@index([email])
+  @@index([handle])
+}
+
+model Follow {
+  id           String   @id @default(cuid())
+  followerId   String
+  followingId  String
+  createdAt    DateTime @default(now())
+
+  follower     User @relation("follower", fields: [followerId], references: [id])
+  following    User @relation("following", fields: [followingId], references: [id])
+
+  @@unique([followerId, followingId])
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  icon        String?
+  sounds      Sound[]
+  samplePacks SamplePack[]
+}
+
+model Sound {
+  id              String        @id @default(cuid())
+  title           String
+  slug            String        @unique
+  description     String?
+  creatorId       String
+  categoryId      String
+  tags            String[]
+  price           Decimal       @default(0) @db.Decimal(10, 2)
+  durationSeconds Int
+  fileFormat      FileFormat
+  fileSizeKb      Int
+  audioUrl        String        // object storage key/URL (S3 / R2)
+  posterUrl       String?       // optional thumbnail/cover image, mainly for admin uploads
+  waveformJson    Json          // precomputed waveform peaks for visualization
+  status          ProductStatus @default(DRAFT)
+  isFeatured      Boolean       @default(false)
+  downloads       Int           @default(0)
+  views           Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  creator         User          @relation(fields: [creatorId], references: [id])
+  category        Category      @relation(fields: [categoryId], references: [id])
+  purchases       Purchase[]
+  downloadRecords Download[]
+  favorites       Favorite[]
+  comments        Comment[]
+  ratings         Rating[]
+  reports         Report[]
+  playlistItems   PlaylistItem[]
+
+  @@index([categoryId])
+  @@index([creatorId])
+  @@index([status])
+}
+
+model SamplePack {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  description String?
+  creatorId   String
+  categoryId  String
+  price       Decimal       @db.Decimal(10, 2)
+  coverUrl    String?
+  soundIds    String[]      // sounds bundled in this pack
+  status      ProductStatus @default(DRAFT)
+  isFeatured  Boolean       @default(false)
+  downloads   Int           @default(0)
+  createdAt   DateTime      @default(now())
+
+  creator     User          @relation(fields: [creatorId], references: [id])
+  category    Category      @relation(fields: [categoryId], references: [id])
+  purchases   Purchase[]
+
+  @@index([creatorId])
+}
+
+model Purchase {
+  id             String   @id @default(cuid())
+  userId         String
+  soundId        String?
+  samplePackId   String?
+  amount         Decimal  @db.Decimal(10, 2)
+  platformFee    Decimal  @db.Decimal(10, 2)
+  stripePaymentId String?
+  createdAt      DateTime @default(now())
+
+  user           User        @relation(fields: [userId], references: [id])
+  sound          Sound?      @relation(fields: [soundId], references: [id])
+  samplePack     SamplePack? @relation(fields: [samplePackId], references: [id])
+
+  @@index([userId])
+}
+
+model Download {
+  id        String   @id @default(cuid())
+  userId    String
+  soundId   String
+  createdAt DateTime @default(now())
+
+  user      User  @relation(fields: [userId], references: [id])
+  sound     Sound @relation(fields: [soundId], references: [id])
+
+  @@index([userId])
+  @@index([soundId])
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  soundId   String
+  createdAt DateTime @default(now())
+
+  user      User  @relation(fields: [userId], references: [id])
+  sound     Sound @relation(fields: [soundId], references: [id])
+
+  @@unique([userId, soundId])
+}
+
+model Playlist {
+  id        String         @id @default(cuid())
+  userId    String
+  name      String
+  isPublic  Boolean        @default(false)
+  createdAt DateTime       @default(now())
+
+  user      User           @relation(fields: [userId], references: [id])
+  items     PlaylistItem[]
+}
+
+model PlaylistItem {
+  id         String   @id @default(cuid())
+  playlistId String
+  soundId    String
+  addedAt    DateTime @default(now())
+
+  playlist   Playlist @relation(fields: [playlistId], references: [id])
+  sound      Sound    @relation(fields: [soundId], references: [id])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  userId    String
+  soundId   String
+  body      String
+  createdAt DateTime @default(now())
+
+  user      User  @relation(fields: [userId], references: [id])
+  sound     Sound @relation(fields: [soundId], references: [id])
+
+  @@index([soundId])
+}
+
+model Rating {
+  id        String   @id @default(cuid())
+  userId    String
+  soundId   String
+  value     Int      // 1-5
+  createdAt DateTime @default(now())
+
+  user      User  @relation(fields: [userId], references: [id])
+  sound     Sound @relation(fields: [soundId], references: [id])
+
+  @@unique([userId, soundId])
+}
+
+model Report {
+  id           String   @id @default(cuid())
+  reportedById String
+  soundId      String?
+  reason       String
+  status       String   @default("open") // open | reviewed | dismissed
+  createdAt    DateTime @default(now())
+
+  reportedBy   User   @relation("reportedBy", fields: [reportedById], references: [id])
+  sound        Sound? @relation(fields: [soundId], references: [id])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // sale | comment | follow | system
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user      User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}

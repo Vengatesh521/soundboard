@@ -1,0 +1,65 @@
+.sectionTitle {
+  font-size: 20px;
+  margin-top: 50px;
+  margin-bottom: 18px;
+}
+
+.tutGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.tutCard {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.tutCard:hover { border-color: var(--wave-dim); transform: translateY(-3px); }
+
+.tutTag {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--wave);
+  background: rgba(41,231,205,0.1);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.tutCard h3 { font-size: 15px; margin-top: 4px; }
+.tutCard p { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 720px;
+}
+
+.faqItem {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+.faqItem summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+.faqItem p {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+  .tutGrid { grid-template-columns: 1fr; }
+}

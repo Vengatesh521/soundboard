@@ -1,0 +1,40 @@
+.card {
+  display: block;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--wave-dim);
+}
+
+.cover {
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+}
+
+.count {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  background: rgba(0,0,0,0.4);
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title { font-size: 14px; font-weight: 600; }
+.creator { font-size: 12px; color: var(--text-dim); }
+.price { font-size: 13px; font-weight: 700; color: var(--amber); margin-top: 4px; }

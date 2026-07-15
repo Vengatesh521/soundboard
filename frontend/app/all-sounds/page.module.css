@@ -1,0 +1,33 @@
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wave);
+  margin-bottom: 10px;
+}
+
+.title { font-size: 32px; }
+
+.sub {
+  color: var(--text-dim);
+  margin-top: 10px;
+  margin-bottom: 30px;
+  font-size: 14px;
+  max-width: 560px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .title { font-size: 24px; }
+}
